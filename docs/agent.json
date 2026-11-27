@@ -1,0 +1,24 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "CeloGuard Treasury Agent",
+  "description": "Non-custodial Altana Smart Agentic Wallet + ERC-8004 identity + ERC-8021 tagged Celo Mainnet treasury & Textile FX stablecoin corridor agent for DevBox Zero Ops Cross-Border Contractor Studio (Agents Open for Business).",
+  "image": "https://devbox-zero-ops.github.io/celo-corridor-agent/",
+  "services": [
+    {
+      "name": "web",
+      "endpoint": "https://devbox-zero-ops.github.io/celo-corridor-agent/"
+    },
+    {
+      "name": "github",
+      "endpoint": "https://github.com/devbox-zero-ops/celo-corridor-agent"
+    }
+  ],
+  "x402Support": true,
+  "payTo": "0xe4c8739bCC488bD98978CE976511735e0499d432",
+  "attributionTag": "celo_958b87119970",
+  "chainId": 42220,
+  "supportedTrustRegistries": {
+    "identityRegistry": "0x8004A169FB4a3325136EB29fA0ceB6D2e539a432",
+    "reputationRegistry": "0x8004BAa17C55a88189AE136b182e5fdA19dE9b63"
+  }
+}

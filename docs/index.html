@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CeloGuard Treasury Agent — Celo Mainnet · Agents Open for Business</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --panel: #121923;
+      --border: #1e2a3a;
+      --text: #e6edf3;
+      --muted: #8b9bb0;
+      --accent: #35d07f;
+      --gold: #fbcc5c;
+      --danger: #f85149;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 60px; }
+    header {
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, #101924, #0d141c);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(53, 208, 127, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(53, 208, 127, 0.35);
+      margin-right: 8px;
+    }
+    .badge.gold {
+      background: rgba(251, 204, 92, 0.14);
+      color: var(--gold);
+      border-color: rgba(251, 204, 92, 0.35);
+    }
+    h1 { margin: 12px 0 6px; font-size: 28px; }
+    p.lead { color: var(--muted); margin: 0; max-width: 820px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .card h2 { margin: 0 0 10px; font-size: 16px; color: var(--gold); }
+    .kv { font-size: 13px; margin: 6px 0; word-break: break-all; }
+    .kv span { color: var(--muted); display: inline-block; min-width: 125px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+    input, select, button {
+      background: #0b1119;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+    button {
+      background: var(--accent);
+      color: #062112;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+    .status-ok { color: var(--accent); font-weight: 600; }
+    .status-bad { color: var(--danger); font-weight: 600; }
+    pre {
+      background: #080c11;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 12px;
+      overflow-x: auto;
+      color: #c9d1d9;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="badge">Celo Mainnet · Chain 42220</span>
+      <span class="badge gold">Agents Open for Business</span>
+      <span class="badge">ERC-8004 + ERC-8021 + Altana</span>
+      <h1>CeloGuard Treasury Agent</h1>
+      <p class="lead">
+        Built for <strong>DevBox Zero Ops Cross-Border Contractor Studio</strong>: non-custodial
+        <strong>Altana Smart Agentic Wallet</strong> with on-chain Keystore session limits,
+        <strong>ERC-8004</strong> identity, <strong>ERC-8021</strong> attribution tagging
+        (<code>celo_958b87119970</code>), <strong>x402</strong> PayTo settlement, and live
+        <strong>Textile FX</strong> USD₮ local-currency corridors on Celo Mainnet.
+      </p>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2>On-Chain Identity &amp; Attribution</h2>
+        <div class="kv"><span>ERC-8004 Registry:</span> <a id="regLink" href="https://celoscan.io/address/0x8004A169FB4a3325136EB29fA0ceB6D2e539a432" target="_blank">0x8004A169...539a432</a></div>
+        <div class="kv"><span>Agent ID:</span> <strong id="agentId">Pending on-chain mint</strong></div>
+        <div class="kv"><span>Registry TX:</span> <span id="regTx">Pending</span></div>
+        <div class="kv"><span>Attribution Tag:</span> <code>celo_958b87119970</code></div>
+        <div class="kv"><span>Agent / PayTo:</span> <a href="https://celoscan.io/address/0xe4c8739bCC488bD98978CE976511735e0499d432" target="_blank">0xe4c8739bCC488bD98978CE976511735e0499d432</a></div>
+      </div>
+
+      <div class="card">
+        <h2>Altana Smart Agentic Wallet &amp; Keystore</h2>
+        <div class="kv"><span>Smart Wallet:</span> <span id="altanaWallet">Pending deployment</span></div>
+        <div class="kv"><span>Keystore Grant TX:</span> <span id="altanaTx">Pending</span></div>
+        <div class="kv"><span>Per-TX Cap:</span> 250 USD₮</div>
+        <div class="kv"><span>Daily Rolling Cap:</span> 1,000 USD₮</div>
+        <div class="kv"><span>Max Slippage:</span> 75 bps (0.75%)</div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-bottom: 20px;">
+      <h2>Live Textile FX Celo Mainnet (42220) Corridors</h2>
+      <p style="color: var(--muted); font-size: 13px; margin-top: 0;">
+        Fetched directly from <code>https://api.textilecredit.com/v2/rfq/levels?chainId=42220</code>.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Corridor</th>
+            <th>Min Size</th>
+            <th>Max Size</th>
+            <th>Indicative Rate</th>
+          </tr>
+        </thead>
+        <tbody id="corridorRows">
+          <tr><td colspan="4" style="color: var(--muted);">Loading live Celo Mainnet quotes...</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Policy Guardrail &amp; x402 Checkout Simulator</h2>
+      <div class="controls">
+        <label>Amount (USD₮): <input id="simAmount" type="number" value="45" min="1" step="1" /></label>
+        <label>Slippage (bps): <input id="simSlip" type="number" value="25" min="1" step="1" /></label>
+        <label>Corridor:
+          <select id="simPair">
+            <option value="USDT/cNGN">USDT → cNGN (Nigeria)</option>
+            <option value="USDT/IDRX">USDT → IDRX (Indonesia)</option>
+            <option value="USDT/wARS">USDT → wARS (Argentina)</option>
+          </select>
+        </label>
+        <button id="simBtn" type="button">Evaluate Policy + x402</button>
+      </div>
+      <div id="simStatus" style="margin-bottom: 10px;"></div>
+      <pre id="simOutput"></pre>
+    </section>
+  </div>
+
+  <script>
+    const PROOF = {
+      agentId: "PENDING",
+      registryTx: "PENDING",
+      altanaWallet: "PENDING",
+      altanaTx: "PENDING",
+    };
+
+    const TOKENS = {
+      "0x48065fbbe25f71c9282ddf5e1cd6d6a887483d5e": { s: "USDT", d: 6 },
+      "0xceba9300f2b948710d2653dd7b07f33a8b32118c": { s: "USDC", d: 6 },
+      "0xf6829d7393dae24509eb1e52ee8e572e2e271a4f": { s: "cNGN", d: 6 },
+      "0x0dc4f92879b7670e5f4e4e6e3c801d229129d90d": { s: "IDRX", d: 18 },
+    };
+
+    function sym(addr) {
+      const hit = TOKENS[addr.toLowerCase()];
+      return hit ? hit : { s: addr.slice(0, 6) + "..." + addr.slice(-4), d: 6 };
+    }
+
+    async function loadCorridors() {
+      const tbody = document.getElementById("corridorRows");
+      try {
+        const res = await fetch("https://api.textilecredit.com/v2/rfq/levels?chainId=42220");
+        const json = await res.json();
+        const pairs = (json.data && json.data.pairs) || [];
+        tbody.innerHTML = pairs.slice(0, 10).map((p) => {
+          const s = sym(p.sellToken);
+          const b = sym(p.buyToken);
+          const min = (Number(p.minSellAmount) / 10 ** p.sellDecimals).toFixed(2);
+          const max = (Number(p.maxSellAmount) / 10 ** p.sellDecimals).toFixed(2);
+          const l0 = p.levels && p.levels[0];
+          let rate = "N/A";
+          if (l0) {
+            rate = ((Number(l0.buyAmount) / 10 ** p.buyDecimals) / (Number(l0.sellAmount) / 10 ** p.sellDecimals)).toFixed(4);
+          }
+          return `<tr><td><strong>${s.s}/${b.s}</strong></td><td>${min} ${s.s}</td><td>${max} ${s.s}</td><td>1 ${s.s} = ${rate} ${b.s}</td></tr>`;
+        }).join("");
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="4" style="color: var(--danger);">Failed to fetch live Textile FX levels: ${err.message}</td></tr>`;
+      }
+    }
+
+    function runSim() {
+      const amt = Number(document.getElementById("simAmount").value);
+      const slip = Number(document.getElementById("simSlip").value);
+      const pair = document.getElementById("simPair").value;
+      const ok = amt > 0 && amt <= 250 && slip <= 75;
+      const statusEl = document.getElementById("simStatus");
+      statusEl.innerHTML = ok
+        ? `<span class="status-ok">ALLOWED by Keystore Policy (${pair}, $${amt} USD₮, ${slip} bps)</span>`
+        : `<span class="status-bad">BLOCKED by Keystore Policy (cap: $250 USD₮, max slippage: 75 bps)</span>`;
+      const x402 = {
+        scheme: "exact",
+        network: "eip155:42220",
+        maxAmountRequired: String(Math.round(amt * 1e6)),
+        payTo: "0xe4c8739bCC488bD98978CE976511735e0499d432",
+        asset: "0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e",
+        extra: { attributionTag: "celo_958b87119970", corridor: pair, policyAllowed: ok }
+      };
+      document.getElementById("simOutput").textContent = JSON.stringify(x402, null, 2);
+    }
+
+    document.getElementById("simBtn").addEventListener("click", runSim);
+    if (PROOF.agentId !== "PENDING") {
+      document.getElementById("agentId").textContent = "#" + PROOF.agentId;
+      document.getElementById("regTx").innerHTML = `<a href="https://celoscan.io/tx/${PROOF.registryTx}" target="_blank">${PROOF.registryTx.slice(0, 14)}...</a>`;
+    }
+    if (PROOF.altanaWallet !== "PENDING") {
+      document.getElementById("altanaWallet").innerHTML = `<a href="https://celoscan.io/address/${PROOF.altanaWallet}" target="_blank">${PROOF.altanaWallet}</a>`;
+    }
+    if (PROOF.altanaTx !== "PENDING") {
+      document.getElementById("altanaTx").innerHTML = `<a href="https://celoscan.io/tx/${PROOF.altanaTx}" target="_blank">${PROOF.altanaTx.slice(0, 14)}...</a>`;
+    }
+    loadCorridors();
+    runSim();
+  </script>
+</body>
+</html>
