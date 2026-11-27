@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { formatEther, type Hex } from "viem";
+import { formatEther, parseEther, type Hex } from "viem";
 import {
   AGENT_URI,
   AGENT_WALLET_ADDRESS,
@@ -119,6 +119,32 @@ async function main() {
           blockNumber: receipt.blockNumber.toString(),
           agentId: agentId?.toString() ?? null,
           attribution,
+        },
+        null,
+        2
+      )
+    );
+    return;
+  }
+
+  if (cmd === "tagged-ping") {
+    const pk = loadPrivateKey();
+    const walletClient = createAttributedWalletClient(pk);
+    const hash = await walletClient.sendTransaction({
+      to: AGENT_WALLET_ADDRESS,
+      value: parseEther("0.001"),
+    });
+    const receipt = await publicClient.waitForTransactionReceipt({ hash });
+    const attribution = await verifyTaggedTx(publicClient, hash);
+    const bal = await publicClient.getBalance({ address: AGENT_WALLET_ADDRESS });
+    console.log(
+      JSON.stringify(
+        {
+          status: receipt.status,
+          txHash: hash,
+          blockNumber: receipt.blockNumber.toString(),
+          attribution,
+          celoBalance: formatEther(bal),
         },
         null,
         2

@@ -14,6 +14,8 @@
     }
   ],
   "x402Support": true,
+  "agentId": "10157",
+  "registryTx": "0x79d6e210e6e0a6b41d6aea8a2f4e9673cc9885f2f3bb5f7c3daaa0d8b3043381",
   "payTo": "0xe4c8739bCC488bD98978CE976511735e0499d432",
   "attributionTag": "celo_958b87119970",
   "chainId": 42220,
