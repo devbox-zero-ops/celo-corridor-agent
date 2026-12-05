@@ -27,7 +27,8 @@ Built for the **Agents Open for Business** hackathon on **Celo Mainnet (`Chain I
 ```bash
 npm install
 npm run build
-npm test
+npm test              # 100% offline deterministic unit & integration suite (no network or secrets required)
+npm run test:live     # Optional live Celo Mainnet RPC + Textile FX API smoke tests
 npm run cli -- status
 npm run cli -- corridors
 npm run cli -- quote 45 25

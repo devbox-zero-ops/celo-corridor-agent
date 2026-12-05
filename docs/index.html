@@ -243,7 +243,11 @@
       document.getElementById("regTx").innerHTML = `<a href="https://celoscan.io/tx/${PROOF.registryTx}" target="_blank">${PROOF.registryTx.slice(0, 14)}...</a>`;
     }
     if (PROOF.altanaWallet !== "PENDING") {
-      document.getElementById("altanaWallet").innerHTML = `<a href="https://celoscan.io/address/${PROOF.altanaWallet}" target="_blank">${PROOF.altanaWallet}</a>`;
+      if (/^0x[a-fA-F0-9]{40}$/.test(PROOF.altanaWallet)) {
+        document.getElementById("altanaWallet").innerHTML = `<a href="https://celoscan.io/address/${PROOF.altanaWallet}" target="_blank">${PROOF.altanaWallet}</a>`;
+      } else {
+        document.getElementById("altanaWallet").textContent = PROOF.altanaWallet;
+      }
     }
     if (PROOF.altanaTx !== "PENDING") {
       document.getElementById("altanaTx").innerHTML = `<a href="https://celoscan.io/tx/${PROOF.altanaTx}" target="_blank">${PROOF.altanaTx.slice(0, 14)}...</a>`;

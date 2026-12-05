@@ -46,13 +46,15 @@ export function tokenSymbol(address: string): string {
   return `${address.slice(0, 6)}...${address.slice(-4)}`;
 }
 
-export async function fetchCeloCorridors(): Promise<{
+export async function fetchCeloCorridors(
+  fetchImpl: typeof fetch = fetch
+): Promise<{
   asOf: string;
   chainId: number;
   pairs: TextilePair[];
   formatted: FormattedCorridor[];
 }> {
-  const res = await fetch(`${TEXTILE_FX_BASE_URL}/rfq/levels?chainId=${CELO_CHAIN_ID}`, {
+  const res = await fetchImpl(`${TEXTILE_FX_BASE_URL}/rfq/levels?chainId=${CELO_CHAIN_ID}`, {
     headers: { Accept: "application/json", "User-Agent": "CeloGuard-Treasury-Agent/1.0" },
   });
   if (!res.ok) {

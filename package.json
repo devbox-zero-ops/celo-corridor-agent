@@ -7,12 +7,13 @@
   "scripts": {
     "build": "tsc --noEmit",
     "test": "tsx --test tests/agent.test.ts",
+    "test:live": "tsx --test tests/live.e2e.ts",
     "cli": "tsx src/cli.ts"
   },
   "dependencies": {
     "@altananetwork/sdk": "^1.2.0",
     "@celo/attribution-tags": "^0.7.0",
-    "viem": "^2.21.0"
+    "viem": "^2.58.10"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

@@ -4,34 +4,38 @@ import {
   createWalletClient,
   http,
   type Hex,
+  type Transport,
 } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { celo } from "viem/chains";
 import { ATTRIBUTION_TAG, CELO_RPC_URL } from "./config.js";
 
-export function createCeloPublicClient() {
+function defaultCeloTransport(): Transport {
+  return http(CELO_RPC_URL, {
+    fetchOptions: {
+      headers: { "User-Agent": "CeloGuard-Treasury-Agent/1.0" },
+    },
+  });
+}
+
+export function createCeloPublicClient(transport: Transport = defaultCeloTransport()) {
   return createPublicClient({
     chain: celo,
-    transport: http(CELO_RPC_URL, {
-      fetchOptions: {
-        headers: { "User-Agent": "CeloGuard-Treasury-Agent/1.0" },
-      },
-    }),
+    transport,
   });
 }
 
 export type CeloPublicClient = ReturnType<typeof createCeloPublicClient>;
 
-export function createAttributedWalletClient(privateKey: Hex) {
+export function createAttributedWalletClient(
+  privateKey: Hex,
+  transport: Transport = defaultCeloTransport()
+) {
   const account = privateKeyToAccount(privateKey);
   return createWalletClient({
     account,
     chain: celo,
-    transport: http(CELO_RPC_URL, {
-      fetchOptions: {
-        headers: { "User-Agent": "CeloGuard-Treasury-Agent/1.0" },
-      },
-    }),
+    transport,
   }).extend(withAttribution(ATTRIBUTION_TAG));
 }
 
